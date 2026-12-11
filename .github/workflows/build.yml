@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +15,7 @@ jobs:
         with:
           gradle-version: current
       - run: gradle build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: builder-mod
-          path: build/libs/*.jar
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.${{ github.run_number }}" build/libs/*.jar --title "Builder Mod ${{ github.run_number }}"
