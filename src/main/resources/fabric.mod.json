@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "buildermod",
+  "version": "${version}",
+  "name": "Builder Mod",
+  "description": "WorldEdit-style tools, copy/paste and a random house generator.",
+  "environment": "*",
+  "entrypoints": { "main": ["local.builder.BuilderMod"] },
+  "depends": {
+    "fabricloader": ">=0.19.1",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
